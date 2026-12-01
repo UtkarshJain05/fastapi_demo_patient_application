@@ -27,3 +27,14 @@ def view():
     data = load_data()
 
     return data
+
+# Patient id is string in data.
+# Load complete patient data, Check for id existence ? Show Data : Error!
+@app.get('/patient/{patient_id}')
+def view_patient(patient_id: str):
+    data = load_data()
+
+    # Checking patient_id exists in data
+    if patient_id in data:
+        return data[patient_id]
+    return {"Error":"Patient Not Found!"}
