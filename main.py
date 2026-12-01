@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Path, HTTPException
 import json
 
 app = FastAPI()
@@ -30,11 +30,13 @@ def view():
 
 # Patient id is string in data.
 # Load complete patient data, Check for id existence ? Show Data : Error!
+# ... --> tells that path param is req.
+
 @app.get('/patient/{patient_id}')
-def view_patient(patient_id: str):
+def view_patient(patient_id: str = Path(..., description='ID of the Patient in DB', example = 'P001')):
     data = load_data()
 
     # Checking patient_id exists in data
     if patient_id in data:
         return data[patient_id]
-    return {"Error":"Patient Not Found!"}
+    raise HTTPException(status_code=404, detail='Patient Not Found!')
